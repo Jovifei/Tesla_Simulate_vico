@@ -47,6 +47,17 @@ def render(data):
     phases = data['phases']
     total = sum(p['weight'] * percentage(p) / 100 for p in phases)
     header = f"更新：{data['updated_at']} · 主线：{data['current_phase']} · 工作包：{data['current_work_package']}\n\n"
+    web = data.get('sound_b_web_local_main_20261202', {})
+    web_track = ''
+    if 'technical_doc' in web:
+        count = web['vehicles']
+        open_count = web['open_vehicle_identities']
+        web_track = ('## B 方案网页工程预览\n\n'
+                     f'更新于 {web["documentation_updated_at"]}。本机主分支已接入 {count}/{count + open_count} 款工程候选，'
+                     f'另有 {open_count} 款待原始名单确认。此项独立于 Android 里程碑。\n\n'
+                     f'待验收：{web["open_acceptance"]}\n\n'
+                     f'[架构、车型与验收](../{web["technical_doc"]}) · '
+                     f'[本机接入记录](../{web["evidence"]})\n\n')
     policy = ('本文件由 `scripts/update-project-progress.py` 从 `docs/project-ledger.json` 生成，不直接编辑。\n\n'
               '进度只计有证据的 DONE 里程碑；阶段内等权，再按阶段权重汇总。它不是工时、声音相似度或测试通过率。'
               '部分完成、失败、阻塞和待试听均不计完成；证据被推翻可回退。权重为规划口径，调整必须说明原因。\n\n')
@@ -61,6 +72,8 @@ def render(data):
     dashboard += '## 六车型新连续算法资格（原声库不等于新算法交付）\n\n| 车型 | 实现 | 声学资格 | 新版手机交付 | 人耳 |\n|---|---|---|---|---|\n'
     for v in data['vehicles']:
         dashboard += '| ' + ' | '.join(v[k] for k in ['name', 'continuous', 'acoustic', 'device', 'human']) + ' |\n'
+    if web_track:
+        dashboard += '\n' + web_track.rstrip() + '\n'
     roadmap = '# 项目总体路线图\n\n' + header + policy + data['scope'] + '\n\n'
     roadmap += ('远端 ChatGPT 负责规划与独立审核，本地 Codex 负责修改、命令、测试、产物与安装；Jovi负责具名试听与产品接受。'
                 '阶段可并行准备，但依赖门未通过不能宣称下游最终资格。HY1 是 P2 内工作包，不另算大阶段。\n\n')
@@ -74,6 +87,7 @@ def render(data):
             roadmap += f"- {m['id']} {m['title']}：{m['status']}{evidence}\n"
         roadmap += '\n下一步：' + p['next_action'] + '\n\n失败处理：保留失败证据，回到所属工作包修复并复测；不能跳过退出门或继承其他版本验收。\n\n'
     roadmap += '## 可选路线（不计主线进度）\n\n' + '\n'.join('- ' + s for s in data['optional_tracks']) + '\n\n'
+    roadmap += web_track
     roadmap += ('## 每次项目更新的维护步骤\n\n'
                 '1. 保存源码/配置/产物身份与实际测试、设备、远端审核或人耳记录。\n'
                 '2. 修改唯一账本的日期、当前工作包、里程碑状态、证据、车型矩阵及阻塞。DONE 必须人工复核证据适用版本。\n'
@@ -95,7 +109,7 @@ def main():
         if args.check:
             assert path.is_file() and path.read_text(encoding='utf-8') == content, 'stale view: ' + name
         else:
-            path.write_text(content, encoding='utf-8')
+            path.write_text(content, encoding='utf-8', newline='\r\n')
     print('PASS: ledger and both views' + (' are current' if args.check else ' generated'))
 
 

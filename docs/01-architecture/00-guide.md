@@ -4,6 +4,8 @@
 
 当前权威架构：`01-project-system-architecture.md`。
 
+B 方案的本机网页采用独立实时渲染入口。[B 方案网页技术说明](02-vico-web-b.md)
+
 必须同时理解四层：
 
 1. **S12 Python authoring/calibration authority**；

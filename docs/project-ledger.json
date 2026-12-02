@@ -428,10 +428,15 @@
     "vehicles": 14,
     "open_vehicle_identities": 6,
     "source_entry": "vico_web_b/README.md",
+    "technical_doc": "docs/01-architecture/02-vico-web-b.md",
+    "documentation_change": "docs/变更记录/B-20261202-02.md",
+    "documentation_updated_at": "2026-12-02",
+    "documentation_manifest_sha256": "4752673d8825802a65ce6322a78f8d1f35f508bb8105f25f8c797b605c419e75",
     "evidence": "docs/变更记录/B-20261202-01.md",
     "tests": "37 local Node tests plus exact browser-runtime assets",
     "realtime": "Underrun, browser callback CPU and measured physical latency open",
     "acoustic": "Native equivalence, real devices and listening open",
+    "open_acceptance": "浏览器欠载、回调 CPU、物理延迟、真机传感器、原生对照与人耳听感。网站待验收后发布。",
     "deployment": "NOT_DEPLOYED"
   }
 }

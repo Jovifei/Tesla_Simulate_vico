@@ -22,5 +22,8 @@ CAN/OBD is future richer input. ESP32 = `DEFERRED_FUTURE_OPTION`.
 
 ## B 方案网页工程预览
 
-十四款声浪候选位于 [vico_web_b](vico_web_b/README.md)。
-[接入与验证记录](docs/变更记录/B-20261202-01.md)
+本机主分支的 B27 网页包含十四款工程声源。运行方式、车型配置与验收进度均可在项目文档查阅。
+
+[本机启动](vico_web_b/README.md) · [架构、车型与验收](docs/01-architecture/02-vico-web-b.md) · [进度总览](docs/02-RPT-项目进度总览.md)
+
+[提交规范](docs/提交规范.md) · [接入与版本记录](docs/版本记录.md)

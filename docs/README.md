@@ -6,6 +6,10 @@
 >
 > 当前产品不是 ESP32。ESP32 = `DEFERRED_FUTURE_OPTION`。
 
+## B 方案网页
+
+本机 B27 的启动方法、十四车配置、实时信号链与验收状态已收录。[B 方案网页技术说明](01-architecture/02-vico-web-b.md) · [项目进度总览](02-RPT-项目进度总览.md)
+
 ## 先读这些
 
 1. `00-reference/01-authority-and-evidence-precedence.md` — 谁是当前真值、证据等级怎么判。
