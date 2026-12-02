@@ -1,1 +1,4 @@
 vico-p2-n2-implementation-preregistration.md text eol=lf
+# Generated progress views preserve their existing CRLF format.
+01-ARC-项目总体路线图.md -text whitespace=cr-at-eol
+02-RPT-项目进度总览.md -text whitespace=cr-at-eol

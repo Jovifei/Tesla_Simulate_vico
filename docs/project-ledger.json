@@ -417,5 +417,41 @@
     "tests": "Android285/0fail/29skip; Python120/0fail/4skip; WindowsN2 44/0fail/0skip",
     "device": "INSTALL_AND_STARTUP_PASS; ACOUSTIC_NOT_RUN; HUMAN_NOT_RUN",
     "report": "docs/vico-main-integration-20261003.md"
+  },
+  "sound_b_web_local_main_20261202": {
+    "date": "2026-12-02",
+    "change_id": "B-20261202-01",
+    "status": "LOCAL_WEB_SOURCE_INTEGRATION_REALTIME_AND_ACOUSTIC_ACCEPTANCE_OPEN",
+    "source_candidate_manifest_sha256": "c59efcee8add0f67650f998eebe1bbde68b5c803f526fde81b477e7b13862494",
+    "integrated_manifest_sha256": "474c42356b9882df69fa0fa6a79b1662cbb983fdeb7c840ae7a8647cdc3f6ec5",
+    "config_sha256": "443a64d6e78140696542cc9eead009d8ebe54f1d857d8f6aa46522f94802b110",
+    "vehicles": 14,
+    "open_vehicle_identities": 6,
+    "garage_photos": {
+      "change_id": "B-20261202-03",
+      "count": 14,
+      "manifest_sha256": "abb6bad86979edf2444c73c4c770819d09bfa66a3ff8d955ca3532fa1b67f660",
+      "ownership": "Licensed real photographs with individual source and credits",
+      "evidence": "docs/变更记录/B-20261202-03.md"
+    },
+    "garage_showroom": {
+      "change_id": "B-20261202-04",
+      "count": 14,
+      "default_view": "showroom",
+      "manifest_sha256": "fa13bb0c85313bf4a86b24f7fdf23a558312939c07b53f888ce8fbab0188e9aa",
+      "photo_view_available": true,
+      "evidence": "docs/变更记录/B-20261202-04.md"
+    },
+    "source_entry": "vico_web_b/README.md",
+    "technical_doc": "docs/01-architecture/02-vico-web-b.md",
+    "documentation_change": "docs/变更记录/B-20261202-02.md",
+    "documentation_updated_at": "2026-12-02",
+    "documentation_manifest_sha256": "4752673d8825802a65ce6322a78f8d1f35f508bb8105f25f8c797b605c419e75",
+    "evidence": "docs/变更记录/B-20261202-01.md",
+    "tests": "37 local Node tests plus exact browser-runtime assets",
+    "realtime": "Underrun, browser callback CPU and measured physical latency open",
+    "acoustic": "Native equivalence, real devices and listening open",
+    "open_acceptance": "浏览器欠载、回调 CPU、物理延迟、真机传感器、原生对照与人耳听感。网站待验收后发布。",
+    "deployment": "NOT_DEPLOYED"
   }
 }

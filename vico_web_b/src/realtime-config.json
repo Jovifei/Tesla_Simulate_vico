@@ -1,0 +1,1498 @@
+{
+  "schema": "b_frozen_incremental_config.v1",
+  "fs": 48000,
+  "frameSamples": 960,
+  "safetyDriveScale": 0.75,
+  "sourceIdentities": [
+    {
+      "path": "reports/jovi-sound-ab-b-20261126/b_batch2_source_step.m",
+      "sha256": "6d3b8cfd61abce0231121bb637d8dc26f2045d1f4d0b38cef6eec248a3e117f6"
+    },
+    {
+      "path": "reports/jovi-sound-ab-b-20261126/run_b_batch2_direct_capture.m",
+      "sha256": "13a416cb2ddef61f68f79f50bf036267ddb330abd7b33072e9f18cb51863aed5"
+    },
+    {
+      "path": "reports/jovi-sound-ab-b-20261126/batch2-source-profiles-20261128.json",
+      "sha256": "48999cf5aab2f0acd4845f4b19339007b91be785d7a8eb0dc75dc30842126475"
+    },
+    {
+      "path": "reports/jovi-sound-ab-b-20261126/driving-input-20261128.json",
+      "sha256": "2e2a39250fae69dca461394deccdc1034a9d50e2402341e5909423a1a779607a"
+    },
+    {
+      "path": "tools/sound_sim/s12/playground_v12/common/s12_v12_apply_frozen_radiation_frame.m",
+      "sha256": "45aac7ea0112d9f9b7d615b09169ec93188f7268ca9f1e178db1d83dc0ebb613"
+    },
+    {
+      "path": "tools/sound_sim/s12/playground_v12/common/s12_v12_model_radiation_step.m",
+      "sha256": "a72dc4458b8a22d44b698c23b607e59eba2ac0bc4396854f563acdc52cb419bf"
+    },
+    {
+      "path": "tools/sound_sim/s12/playground_v12/common/shared_model/S12_Frozen_Radiation_Adapter_v12.slx",
+      "sha256": "6079affc48fb9de2cd89e5853967718269427bbb75ddda688879f9c5d81cb644"
+    },
+    {
+      "path": "tools/sound_sim/s12/benchmark/baselines/sprint-4d-b/radiation-boundary-package.json",
+      "sha256": "0f4b2ca494cd44f79d05968513759578d04e6ab38b1ee37f7621158abb0d2d6f"
+    },
+    {
+      "path": "reports/jovi-sound-ab-b-20261126/b_identity_source_step.m",
+      "sha256": "43af913d9dd5b6837cf5786fcb8481891e4bdf35edcc7f4db142be582a7f4228"
+    },
+    {
+      "path": "reports/jovi-sound-ab-b-20261126/identity-source-profiles-20261128.json",
+      "sha256": "e15424a643553e10fa3a3f4d2082ea6d1eb687cedd9a2090db851d688ffa4843"
+    },
+    {
+      "path": "reports/jovi-sound-ab-b-20261126/b_driving_source_step.m",
+      "sha256": "923d2e5f98505b2c8291ee1c983be2fe93a240c58c5ccc4c0f1fa28c9228f276"
+    },
+    {
+      "path": "reports/jovi-sound-ab-b-20261126/driving-source-profiles-20261128.json",
+      "sha256": "698e250d57764631a327bfcc2e1909ce1cec77ec8e54e2a8aa5a56fa082e5e15"
+    }
+  ],
+  "radiation": {
+    "schema": "radiation_boundary_package.v1",
+    "geometry": "circular_unflanged",
+    "normalization": "rho0_c0_over_area.v1",
+    "valid_ka_band": [
+      0.02,
+      2
+    ],
+    "sample_rate_constraints": "integration_deferred_to_sprint_4d_b",
+    "state_space_A": [
+      [
+        0,
+        1
+      ],
+      [
+        -643594091.9037198,
+        -52275.60175054704
+      ]
+    ],
+    "state_space_B": [
+      0,
+      1
+    ],
+    "state_space_C": [
+      -643594091.9037198,
+      -6267.06783369803
+    ],
+    "state_space_D": 0,
+    "initial_state": [
+      0,
+      0
+    ],
+    "reference_plane": "bore_end",
+    "end_correction": 0.6133,
+    "passivity_evidence": "frequency_domain_contract_pending_benchmark",
+    "fit_error_summary": "frequency_domain_contract_pending_benchmark",
+    "source_commit": "4afe65a67ed21822422f1eb6dbf43fdd627072d3",
+    "asset_sha256": "7DA7AAFDF51BE57ECEE75D98948B7D6C94BEC0944A6316D8A29C9B675D621446"
+  },
+  "profiles": {
+    "rx7_fd": {
+      "vehicle_id": "rx7_fd_13b_rew_b_candidate",
+      "architecture": "rotary_wankel",
+      "rotor_count": 2,
+      "chambers_per_rotor": 3,
+      "shaft_turns_per_rotor_turn": 3,
+      "phase_degrees": [
+        0,
+        180
+      ],
+      "bank_sequence": [
+        1,
+        1
+      ],
+      "physical_banks": 1,
+      "bank_mix_weights": [
+        1,
+        0
+      ],
+      "bank_cavity_s": [
+        0.003,
+        0.003
+      ],
+      "bank_reflection": 0.3,
+      "collector_s": 0.004,
+      "collector_reflection": 0.3,
+      "runner_delay_s": [
+        0.001,
+        0.0011
+      ],
+      "pulse_profile": "identity_bin_integrated_Q",
+      "sourceFamily": "batch2",
+      "gain": 30,
+      "dynamic_kind": "na_charge_proxy",
+      "tau_rise_s": 0.18,
+      "tau_fall_s": 0.35,
+      "initial_state": "first_consumed_target",
+      "state_load_weight": 0.75,
+      "state_throttle_weight": 0.25,
+      "state_rpm_base": 0.85,
+      "state_rpm_weight": 0.15,
+      "positive_base_s": 0.0028,
+      "positive_state_s": 0,
+      "negative_base_s": 0.022,
+      "negative_state_s": 0,
+      "main_base": 1,
+      "main_state": 0,
+      "release_delay_s": 0,
+      "release_positive_s": 0,
+      "release_negative_s": 0,
+      "release_base": 0,
+      "release_state": 0,
+      "afterfire_delays_s": [
+        0
+      ],
+      "afterfire_weights": [
+        1
+      ],
+      "afterfire_positive_s": 0.0012,
+      "afterfire_negative_s": 0.0028,
+      "afterfire_state_base": 0.8,
+      "afterfire_state_factor": 0.2,
+      "provenance": {
+        "topology": "tools/sound_sim/s12/acoustic_identity_v015/reference_database/vehicle_records.json#rx7_fd; manufacturer evidence is topology only",
+        "event_model": "tools/sound_sim/s12/acoustic_identity_v015/event_domain/configs/rx7_fd_v1.json; all event and phase parameters synthetic",
+        "event_width_seeds": "rise 0.0028 s and decay 0.022 s from prior synthetic config; mapped provisionally to B positive and negative duration, not equivalent physical envelope",
+        "gain_seed": "Exploratory fixed engineering gain selected from 16, 24, 30 by B23 demo and held/lift stress digital screening; not calibrated to real vehicle or listening.",
+        "other_values": "all other values are newly selected provisional placeholders, not OEM or acoustically validated",
+        "missing": "sequential-turbo/spool and housing identity layers, native B reference, physical acoustic calibration and human audition",
+        "gain_evidence": {
+          "receipt": "rx7-gain-v2.json",
+          "receipt_sha256": "e509e201c014760b82276db711e9807497dbda4fd91f258a6b2b23f950ada5b1",
+          "prior_profile_sha256": "f6c45a3e9136f1e0764521d813167d1f93b9469ce841b0cb0bc5d8c6210f4681",
+          "headroom_rule": "Highest of fixed candidates 16, 24, 30 completing BOTH scenarios without fault and with raw peak <= 0.8; 0.8 is exploratory headroom criterion, 0.9 guard remains unchanged."
+        },
+        "web_cycle_conversion": "The isolated equivalent four-slot 720-degree schedule is stored here as two physical rotor events in a 360-degree eccentric-shaft cycle."
+      },
+      "phase_cycle_degrees": 360,
+      "phase_basis": "eccentric shaft degrees; one event per rotor in each 360-degree shaft turn"
+    },
+    "aventador_lp700": {
+      "vehicle_id": "aventador_lp700_stock",
+      "display_name": "Lamborghini Aventador LP700-4",
+      "cylinders": 12,
+      "nominal_displacement_l": 6.498,
+      "physical_banks": 2,
+      "bank_mix_weights": [
+        0.5,
+        0.5
+      ],
+      "pulse_profile": "identity_bin_integrated_Q",
+      "gain": 21.66,
+      "bank_sequence": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "phase_degrees": [
+        0,
+        60,
+        120,
+        180,
+        240,
+        300,
+        360,
+        420,
+        480,
+        540,
+        600,
+        660
+      ],
+      "runner_delay_s": [
+        0.00092,
+        0.00099,
+        0.00102,
+        0.00109,
+        0.0011200000000000001,
+        0.00119,
+        0.0012200000000000002,
+        0.0012900000000000003,
+        0.00132,
+        0.0013900000000000002,
+        0.0014199999999999998,
+        0.00149
+      ],
+      "bank_cavity_s": [
+        0.00272,
+        0.00304
+      ],
+      "bank_reflection": 0.48,
+      "collector_s": 0.0044800000000000005,
+      "collector_reflection": 0.34,
+      "dynamic_kind": "na_charge_proxy",
+      "tau_rise_s": 0.065,
+      "tau_fall_s": 0.11,
+      "initial_state": "first_consumed_target",
+      "state_load_weight": 0.75,
+      "state_throttle_weight": 0.25,
+      "state_rpm_base": 0.85,
+      "state_rpm_weight": 0.15,
+      "positive_base_s": 0.00125,
+      "positive_state_s": 0.0002,
+      "negative_base_s": 0.0021000000000000003,
+      "negative_state_s": 0.0004,
+      "main_base": 0.85,
+      "main_state": 0.25,
+      "release_delay_s": 0.0035,
+      "release_positive_s": 0.0013,
+      "release_negative_s": 0.0034,
+      "release_base": 0.08,
+      "release_state": 0.06,
+      "afterfire_delays_s": [
+        0,
+        0.004,
+        0.011,
+        0.019
+      ],
+      "afterfire_weights": [
+        0.75,
+        0.55,
+        0.3,
+        0.18
+      ],
+      "afterfire_positive_s": 0.0012,
+      "afterfire_negative_s": 0.0028,
+      "afterfire_state_base": 0.8,
+      "afterfire_state_factor": 0.2,
+      "identity_source_url": "https://www.lamborghini.com/jp-en/news/end-of-an-era-with-the-last-lamborghini-aventador",
+      "provenance": "2026-11-28 web PLAN frozen synthetic pressure/geometry/event hypothesis; not OEM firing or acoustic calibration",
+      "sample_semantics": "analytic Q mean over sample interval with start timestamp",
+      "source_route": "MATLAB pressure events and causal charge -> unchanged Frozen radiation adapter",
+      "sourceFamily": "batch2"
+    },
+    "supra_jza80": {
+      "vehicle_id": "supra_jza80_rz_stock",
+      "display_name": "Toyota Supra JZA80 RZ",
+      "cylinders": 6,
+      "nominal_displacement_l": 2.997,
+      "physical_banks": 1,
+      "bank_mix_weights": [
+        1,
+        0
+      ],
+      "pulse_profile": "identity_bin_integrated_Q",
+      "gain": 19.98,
+      "bank_sequence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase_degrees": [
+        0,
+        120,
+        240,
+        360,
+        480,
+        600
+      ],
+      "runner_delay_s": [
+        0.0006,
+        0.0006799999999999999,
+        0.00076,
+        0.0008399999999999999,
+        0.0009199999999999999,
+        0.001
+      ],
+      "bank_cavity_s": [
+        0.0028799999999999997,
+        0
+      ],
+      "bank_reflection": 0.42,
+      "collector_s": 0.004200000000000001,
+      "collector_reflection": 0.3,
+      "dynamic_kind": "boost_proxy",
+      "tau_rise_s": 0.32,
+      "tau_fall_s": 0.55,
+      "initial_state": "first_consumed_target",
+      "state_load_weight": 0,
+      "state_throttle_weight": 0,
+      "state_rpm_base": 0,
+      "state_rpm_weight": 0,
+      "positive_base_s": 0.0018,
+      "positive_state_s": 0.0005,
+      "negative_base_s": 0.0034,
+      "negative_state_s": 0.001,
+      "main_base": 0.8,
+      "main_state": 0.3,
+      "release_delay_s": 0.005,
+      "release_positive_s": 0.0023,
+      "release_negative_s": 0.0065,
+      "release_base": 0.1,
+      "release_state": 0.18,
+      "afterfire_delays_s": [
+        0,
+        0.009,
+        0.022
+      ],
+      "afterfire_weights": [
+        0.6,
+        0.45,
+        0.22
+      ],
+      "afterfire_positive_s": 0.0018,
+      "afterfire_negative_s": 0.0048,
+      "afterfire_state_base": 0.8,
+      "afterfire_state_factor": 0.2,
+      "identity_source_url": "https://global.toyota/en/detail/7868203",
+      "provenance": "2026-11-28 web PLAN frozen synthetic pressure/geometry/event hypothesis; not OEM firing or acoustic calibration",
+      "sample_semantics": "analytic Q mean over sample interval with start timestamp",
+      "source_route": "MATLAB pressure events and causal charge -> unchanged Frozen radiation adapter",
+      "sourceFamily": "batch2"
+    },
+    "ferrari_458": {
+      "vehicle_id": "ferrari_458_stock",
+      "display_name": "Ferrari 458 Italia",
+      "cylinders": 8,
+      "nominal_displacement_l": 4.499,
+      "physical_banks": 2,
+      "bank_mix_weights": [
+        0.5,
+        0.5
+      ],
+      "pulse_profile": "identity_bin_integrated_Q",
+      "gain": 22.494999999999997,
+      "bank_sequence": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "phase_degrees": [
+        0,
+        90,
+        180,
+        270,
+        360,
+        450,
+        540,
+        630
+      ],
+      "runner_delay_s": [
+        0.0006,
+        0.00065,
+        0.00069,
+        0.00074,
+        0.00078,
+        0.0008300000000000001,
+        0.00087,
+        0.00092
+      ],
+      "bank_cavity_s": [
+        0.00184,
+        0.00204
+      ],
+      "bank_reflection": 0.38,
+      "collector_s": 0.00312,
+      "collector_reflection": 0.24,
+      "dynamic_kind": "na_charge_proxy",
+      "tau_rise_s": 0.045,
+      "tau_fall_s": 0.075,
+      "initial_state": "first_consumed_target",
+      "state_load_weight": 0.65,
+      "state_throttle_weight": 0.35,
+      "state_rpm_base": 0.8,
+      "state_rpm_weight": 0.2,
+      "positive_base_s": 0.0010500000000000002,
+      "positive_state_s": 0.00015,
+      "negative_base_s": 0.00155,
+      "negative_state_s": 0.0003,
+      "main_base": 0.9,
+      "main_state": 0.2,
+      "release_delay_s": 0.0025,
+      "release_positive_s": 0.0008,
+      "release_negative_s": 0.0025,
+      "release_base": 0.05,
+      "release_state": 0.04,
+      "afterfire_delays_s": [
+        0,
+        0.0038
+      ],
+      "afterfire_weights": [
+        0.95,
+        0.35
+      ],
+      "afterfire_positive_s": 0.00075,
+      "afterfire_negative_s": 0.0016,
+      "afterfire_state_base": 0.8,
+      "afterfire_state_factor": 0.2,
+      "identity_source_url": "https://www.ferrari.com/en-EN/auto/458-italia",
+      "provenance": "2026-11-28 web PLAN frozen synthetic pressure/geometry/event hypothesis; not OEM firing or acoustic calibration",
+      "sample_semantics": "analytic Q mean over sample interval with start timestamp",
+      "source_route": "MATLAB pressure events and causal charge -> unchanged Frozen radiation adapter",
+      "sourceFamily": "batch2"
+    },
+    "lexus_lfa": {
+      "vehicle_id": "lexus_lfa_stock",
+      "display_name": "Lexus LFA",
+      "cylinders": 10,
+      "nominal_displacement_l": 4.805,
+      "physical_banks": 2,
+      "bank_mix_weights": [
+        0.5,
+        0.5
+      ],
+      "pulse_profile": "identity_bin_integrated_Q",
+      "gain": 19.22,
+      "bank_sequence": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "phase_degrees": [
+        0,
+        72,
+        144,
+        216,
+        288,
+        360,
+        432,
+        504,
+        576,
+        648
+      ],
+      "runner_delay_s": [
+        0.0005,
+        0.00054,
+        0.0005700000000000001,
+        0.0006100000000000001,
+        0.00064,
+        0.00068,
+        0.0007099999999999999,
+        0.00075,
+        0.00078,
+        0.0008200000000000001
+      ],
+      "bank_cavity_s": [
+        0.0014,
+        0.00156
+      ],
+      "bank_reflection": 0.3,
+      "collector_s": 0.00248,
+      "collector_reflection": 0.2,
+      "dynamic_kind": "na_charge_proxy",
+      "tau_rise_s": 0.03,
+      "tau_fall_s": 0.06,
+      "initial_state": "first_consumed_target",
+      "state_load_weight": 0.5,
+      "state_throttle_weight": 0.5,
+      "state_rpm_base": 0.75,
+      "state_rpm_weight": 0.25,
+      "positive_base_s": 0.0007199999999999999,
+      "positive_state_s": 0.00011999999999999999,
+      "negative_base_s": 0.0010500000000000002,
+      "negative_state_s": 0.00017999999999999998,
+      "main_base": 0.95,
+      "main_state": 0.15,
+      "release_delay_s": 0.0018,
+      "release_positive_s": 0.00065,
+      "release_negative_s": 0.0016,
+      "release_base": 0.025,
+      "release_state": 0.035,
+      "afterfire_delays_s": [
+        0,
+        0.005,
+        0.013
+      ],
+      "afterfire_weights": [
+        0.85,
+        0.28,
+        0.12
+      ],
+      "afterfire_positive_s": 0.0005,
+      "afterfire_negative_s": 0.0013,
+      "afterfire_state_base": 0.8,
+      "afterfire_state_factor": 0.2,
+      "identity_source_url": "https://global.toyota/en/detail/308263",
+      "provenance": "2026-11-28 web PLAN frozen synthetic pressure/geometry/event hypothesis; not OEM firing or acoustic calibration",
+      "sample_semantics": "analytic Q mean over sample interval with start timestamp",
+      "source_route": "MATLAB pressure events and causal charge -> unchanged Frozen radiation adapter",
+      "sourceFamily": "batch2"
+    },
+    "gtr_r35": {
+      "vehicle_id": "gtr_r35_2007_stock",
+      "pulse_profile": "identity_bin_integrated_Q",
+      "gain": 25.326666666666668,
+      "bank_sequence": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "phase_degrees": [
+        0,
+        120,
+        240,
+        360,
+        480,
+        600
+      ],
+      "runner_delay_s": [
+        0.0005600000000000001,
+        0.00064,
+        0.00068,
+        0.00076,
+        0.0008,
+        0.00088
+      ],
+      "bank_cavity_s": [
+        0.0022,
+        0.00248
+      ],
+      "bank_reflection": 0.4,
+      "collector_s": 0.0038,
+      "collector_reflection": 0.25,
+      "pulse_s": 0.003,
+      "provenance": "2026-11-28 original ChatGPT web text PLAN; one frozen synthetic source hypothesis; no OEM acoustic calibration",
+      "geometry_profile": "tools/sound_sim/s12/playground_v11/vehicles/gtr_r35_2007_stock/profile.json",
+      "identity_source_url": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/418_nissan_gt-r.html",
+      "verified_identity_displacement_l": 3.799,
+      "synthetic_sound_speed_m_s": 500,
+      "synthetic_common_pressure_coefficient": 20,
+      "dynamic_kind": "boost_proxy",
+      "tau_rise_s": 0.24,
+      "tau_fall_s": 0.48,
+      "initial_state": 0,
+      "positive_base_s": 0.0016,
+      "positive_state_s": 0.0004,
+      "negative_base_s": 0.0028,
+      "negative_state_s": 0.0008,
+      "main_base": 0.85,
+      "main_state": 0.25,
+      "release_delay_s": 0.004,
+      "release_positive_s": 0.002,
+      "release_negative_s": 0.006,
+      "release_base": 0.08,
+      "release_state": 0.12,
+      "afterfire_delays_s": [
+        0,
+        0.008,
+        0.02
+      ],
+      "afterfire_weights": [
+        0.65,
+        0.45,
+        0.3
+      ],
+      "afterfire_positive_s": 0.0018,
+      "afterfire_negative_s": 0.0042,
+      "afterfire_state_base": 0.75,
+      "afterfire_state_factor": 0.25,
+      "charge_update": "causal ZOH target on each consumed 20ms frame; exact exponential at event and frame end",
+      "sample_mean": "analytic Q integral over [sample_time,sample_time+1/fs), including fractional arrivals",
+      "pressure_units": "uncalibrated_synthetic_pressure",
+      "cylinders": 6,
+      "physical_banks": 2,
+      "bank_mix_weights": [
+        0.5,
+        0.5
+      ],
+      "sourceFamily": "identity",
+      "state_load_weight": 1,
+      "state_throttle_weight": 0.35,
+      "state_rpm_base": 0.85,
+      "state_rpm_weight": 0.15
+    },
+    "c63_w204": {
+      "vehicle_id": "c63_w204_facelift_stock",
+      "pulse_profile": "identity_bin_integrated_Q",
+      "gain": 31.04,
+      "bank_sequence": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "phase_degrees": [
+        0,
+        90,
+        180,
+        270,
+        360,
+        450,
+        540,
+        630
+      ],
+      "runner_delay_s": [
+        0.00076,
+        0.0010400000000000001,
+        0.00098,
+        0.00126,
+        0.0011200000000000001,
+        0.0008399999999999999,
+        0.0011799999999999998,
+        0.0009
+      ],
+      "bank_cavity_s": [
+        0.00332,
+        0.0038799999999999998
+      ],
+      "bank_reflection": 0.52,
+      "collector_s": 0.0052,
+      "collector_reflection": 0.32,
+      "pulse_s": 0.003,
+      "provenance": "2026-11-28 original ChatGPT web text PLAN; one frozen synthetic source hypothesis; no OEM acoustic calibration",
+      "geometry_profile": "tools/sound_sim/s12/playground_v11/vehicles/c63_w204_facelift_stock/profile.json",
+      "identity_source_url": "https://mercedes-benz-publicarchive.com/marsClassic/en/instance/ko/C-63-AMG-2011---2014.xhtml?oid=189266534",
+      "verified_identity_displacement_l": 6.208,
+      "synthetic_sound_speed_m_s": 500,
+      "synthetic_common_pressure_coefficient": 20,
+      "dynamic_kind": "na_charge_proxy",
+      "tau_rise_s": 0.055,
+      "tau_fall_s": 0.09,
+      "initial_state": 0.1955,
+      "positive_base_s": 0.0008,
+      "positive_state_s": 0.0002,
+      "negative_base_s": 0.0014,
+      "negative_state_s": 0.0004,
+      "main_base": 0.9,
+      "main_state": 0.2,
+      "release_delay_s": 0,
+      "release_positive_s": 0,
+      "release_negative_s": 0,
+      "release_base": 0,
+      "release_state": 0,
+      "afterfire_delays_s": [
+        0,
+        0.0028
+      ],
+      "afterfire_weights": [
+        1,
+        0.2
+      ],
+      "afterfire_positive_s": 0.00065,
+      "afterfire_negative_s": 0.00155,
+      "afterfire_state_base": 0.9,
+      "afterfire_state_factor": 0.1,
+      "charge_update": "causal ZOH target on each consumed 20ms frame; exact exponential at event and frame end",
+      "sample_mean": "analytic Q integral over [sample_time,sample_time+1/fs), including fractional arrivals",
+      "pressure_units": "uncalibrated_synthetic_pressure",
+      "cylinders": 8,
+      "physical_banks": 2,
+      "bank_mix_weights": [
+        0.5,
+        0.5
+      ],
+      "sourceFamily": "identity",
+      "state_load_weight": 1,
+      "state_throttle_weight": 0.35,
+      "state_rpm_base": 0.85,
+      "state_rpm_weight": 0.15
+    },
+    "hellcat_storage": {
+      "vehicle_id": "hellcat_2022_stock",
+      "pulse_profile": "storage_relaxation",
+      "gain": 40,
+      "bank_sequence": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "phase_degrees": [
+        0,
+        90,
+        180,
+        270,
+        360,
+        450,
+        540,
+        630
+      ],
+      "runner_delay_s": [
+        0.0008,
+        0.00105,
+        0.0012,
+        0.0016,
+        0.00145,
+        0.002,
+        0.00185,
+        0.00225
+      ],
+      "bank_cavity_s": [
+        0.0036,
+        0.0044
+      ],
+      "bank_reflection": 0.6,
+      "collector_s": 0.0072,
+      "collector_reflection": 0.35,
+      "pulse_s": 0.003,
+      "provenance": "dba66563f43c7fa327065add34ec036fdb726602 synthetic storage profile",
+      "storage_delay_s": 0.007,
+      "storage_duration_s": 0.028,
+      "storage_peak_fraction": 0.08,
+      "cylinders": 8,
+      "physical_banks": 2,
+      "bank_mix_weights": [
+        0.5,
+        0.5
+      ],
+      "sourceFamily": "storage"
+    },
+    "m4_f82_s55_stock": {
+      "vehicle_id": "m4_f82_s55_stock",
+      "display_name": "2015 BMW M4 Coupe F82 · S55 · 6MT",
+      "cylinders": 6,
+      "nominal_displacement_l": 2.979,
+      "physical_banks": 2,
+      "bank_mix_weights": [
+        0.51,
+        0.49
+      ],
+      "pulse_profile": "identity_bin_integrated_Q",
+      "gain": 32,
+      "bank_sequence": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "phase_degrees": [
+        0,
+        120,
+        240,
+        360,
+        480,
+        600
+      ],
+      "runner_delay_s": [
+        0.00058,
+        0.00076,
+        0.00062,
+        0.00082,
+        0.00065,
+        0.00072
+      ],
+      "bank_cavity_s": [
+        0.00188,
+        0.00231
+      ],
+      "bank_reflection": 0.33,
+      "collector_s": 0.00343,
+      "collector_reflection": 0.21,
+      "dynamic_kind": "boost_proxy",
+      "tau_rise_s": 0.18,
+      "tau_fall_s": 0.3,
+      "initial_state": "first_consumed_target",
+      "state_load_weight": 0,
+      "state_throttle_weight": 0,
+      "state_rpm_base": 0,
+      "state_rpm_weight": 0,
+      "positive_base_s": 0.00136,
+      "positive_state_s": 0.0003,
+      "negative_base_s": 0.00215,
+      "negative_state_s": 0.00072,
+      "main_base": 0.88,
+      "main_state": 0.32,
+      "release_delay_s": 0.0036,
+      "release_positive_s": 0.00126,
+      "release_negative_s": 0.0038,
+      "release_base": 0.061,
+      "release_state": 0.1,
+      "afterfire_delays_s": [
+        0,
+        0.0068,
+        0.0146
+      ],
+      "afterfire_weights": [
+        0.47,
+        0.29,
+        0.12
+      ],
+      "afterfire_positive_s": 0.00115,
+      "afterfire_negative_s": 0.0032,
+      "afterfire_state_base": 0.77,
+      "afterfire_state_factor": 0.23,
+      "identity_source_url": "https://www.press.bmwgroup.com/usa/article/attachment/T0160684EN_US/391903#page=1",
+      "provenance": "B26 ENGINEERING_SYNTHETIC_CANDIDATE. BMW confirms one inline cylinder row with two independent 1–3/4–6 turbo exhaust paths; physical_banks denotes routing lanes here. Event index order, delays, cavities, charge/pulse dynamics, gain and lift parameters are declared model assumptions. No original acoustic calibration or native reference.",
+      "sample_semantics": "analytic Q mean over sample interval with start timestamp",
+      "source_route": "Independent B Web pressure events and causal charge -> existing Frozen radiation; no native reference for this profile",
+      "sourceFamily": "batch2",
+      "vehicleSpecification": {
+        "catalogStatus": "TARGET_LOCKED",
+        "readinessStatus": "SPEC_UNVERIFIED",
+        "year": 2015,
+        "trim": "stock non-Competition",
+        "engine": "S55B30T0",
+        "transmission": "6MT",
+        "rpmLimit": 7600,
+        "virtualWebRangeRpm": [
+          800,
+          5200
+        ],
+        "firingOrderHypothesis": [
+          1,
+          5,
+          3,
+          6,
+          2,
+          4
+        ],
+        "turboExhaustCylinderGroups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ]
+        ],
+        "source": "https://bmwtechinfo.bmwgroup.com/tech_training_manual/ST1404%20S55%20Engine.pdf#page=75"
+      }
+    },
+    "gt3_rs_992": {
+      "vehicle_id": "gt3_rs_992",
+      "display_name": "Porsche 911 GT3 RS (992) · 4.0 NA · 7PDK",
+      "cylinders": 6,
+      "nominal_displacement_l": 3.996,
+      "physical_banks": 2,
+      "rpm_range": [
+        800,
+        9000
+      ],
+      "bank_mix_weights": [
+        0.506,
+        0.494
+      ],
+      "pulse_profile": "identity_bin_integrated_Q",
+      "gain": 8.7,
+      "bank_sequence": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "phase_degrees": [
+        0,
+        120,
+        240,
+        360,
+        480,
+        600
+      ],
+      "runner_delay_s": [
+        0.00073,
+        0.0008,
+        0.00069,
+        0.00084,
+        0.00077,
+        0.00075
+      ],
+      "bank_cavity_s": [
+        0.00241,
+        0.00255
+      ],
+      "bank_reflection": 0.31,
+      "collector_s": 0.00472,
+      "collector_reflection": 0.24,
+      "dynamic_kind": "na_charge_proxy",
+      "tau_rise_s": 0.065,
+      "tau_fall_s": 0.14,
+      "initial_state": "first_consumed_target",
+      "state_load_weight": 0.67,
+      "state_throttle_weight": 0.23,
+      "state_rpm_base": 0.88,
+      "state_rpm_weight": 0.12,
+      "positive_base_s": 0.00081,
+      "positive_state_s": 0.00021,
+      "negative_base_s": 0.00186,
+      "negative_state_s": 0.00037,
+      "main_base": 0.87,
+      "main_state": 0.29,
+      "release_delay_s": 0.00295,
+      "release_positive_s": 0.00085,
+      "release_negative_s": 0.00235,
+      "release_base": 0.024,
+      "release_state": 0.046,
+      "afterfire_delays_s": [
+        0,
+        0.0062
+      ],
+      "afterfire_weights": [
+        0.11,
+        0.036
+      ],
+      "afterfire_positive_s": 0.00095,
+      "afterfire_negative_s": 0.00225,
+      "afterfire_state_base": 0.78,
+      "afterfire_state_factor": 0.22,
+      "identity_source_url": "https://newsroom.porsche.com/dam/jcr%3A1d390f77-93c3-49c0-89c7-634f5f02b26a/S22_3515_en.pdf#page=1",
+      "provenance": "B27 ENGINEERING_SYNTHETIC_CANDIDATE. Porsche EU technical data identifies the stock 992 naturally aspirated boxer six. Firing order, cylinder-to-bank mapping, exhaust propagation, causal charge, pulse shape, gain and lift release are model assumptions pending stock acoustic calibration.",
+      "sample_semantics": "analytic Q mean over sample interval with start timestamp",
+      "source_route": "Independent B Web pressure events and causal charge -> existing Frozen radiation",
+      "sourceFamily": "batch2",
+      "vehicleSpecification": {
+        "catalogStatus": "TARGET_LOCKED",
+        "readinessStatus": "SPEC_UNVERIFIED",
+        "marketBasis": "Porsche EU (Germany) technical data MY P 08/2022",
+        "trim": "stock 911 GT3 RS (992)",
+        "engine": "CODE_PENDING_SPEC_VERIFY",
+        "engineDescription": "3996 cm³ naturally aspirated boxer six with gasoline particulate filter (EU)",
+        "transmission": "7-speed PDK",
+        "boreMm": 102,
+        "strokeMm": 81.5,
+        "compressionRatio": 13.3,
+        "maximumPowerKw": 386,
+        "maximumPowerRpm": 8500,
+        "maximumTorqueNm": 465,
+        "maximumTorqueRpm": 6300,
+        "rpmLimit": 9000,
+        "firingOrderHypothesis": [
+          1,
+          6,
+          2,
+          4,
+          3,
+          5
+        ],
+        "exhaustCylinderGroupsHypothesis": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ]
+        ],
+        "exhaustDescription": "stock lightweight stainless steel sports exhaust with two central tailpipes",
+        "technicalDataUrl": "https://newsroom.porsche.com/dam/jcr%3A1d390f77-93c3-49c0-89c7-634f5f02b26a/S22_3515_en.pdf#page=1",
+        "modelPageUrl": "https://www.porsche.com/international/models/911/911-gt3-rs/911-gt3-rs/",
+        "pressKitUrl": "https://pnr-prd2-pub2.newsroom.porsche.com/dam/jcr%3A46a23375-e7ee-4507-a577-d9761b784d33/992%20911%20GT3%20RS%20Press%20Kit%201.pdf#page=13"
+      }
+    },
+    "charger_rt_1969_426": {
+      "vehicle_id": "charger_rt_1969_426",
+      "display_name": "1969 Dodge Charger R/T · 426 Street HEMI",
+      "architecture": "piston",
+      "cylinders": 8,
+      "nominal_displacement_l": 6.981,
+      "physical_banks": 2,
+      "rpm_range": [
+        800,
+        5500
+      ],
+      "bank_mix_weights": [
+        0.53,
+        0.47
+      ],
+      "pulse_profile": "identity_bin_integrated_Q",
+      "gain": 24,
+      "bank_sequence": [
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      "phase_degrees": [
+        0,
+        90,
+        180,
+        270,
+        360,
+        450,
+        540,
+        630
+      ],
+      "runner_delay_s": [
+        0.00079,
+        0.00121,
+        0.00086,
+        0.00092,
+        0.00104,
+        0.00106,
+        0.00117,
+        0.00077
+      ],
+      "bank_cavity_s": [
+        0.0042,
+        0.00455
+      ],
+      "bank_reflection": 0.54,
+      "collector_s": 0.0061,
+      "collector_reflection": 0.27,
+      "dynamic_kind": "na_charge_proxy",
+      "tau_rise_s": 0.085,
+      "tau_fall_s": 0.14,
+      "initial_state": "first_consumed_target",
+      "state_load_weight": 0.63,
+      "state_throttle_weight": 0.37,
+      "state_rpm_base": 0.92,
+      "state_rpm_weight": 0.08,
+      "positive_base_s": 0.00168,
+      "positive_state_s": 0.00038,
+      "negative_base_s": 0.00315,
+      "negative_state_s": 0.00078,
+      "main_base": 0.87,
+      "main_state": 0.22,
+      "release_delay_s": 0.0046,
+      "release_positive_s": 0.0018,
+      "release_negative_s": 0.0042,
+      "release_base": 0.038,
+      "release_state": 0.055,
+      "afterfire_enabled": false,
+      "afterfire_delays_s": [
+        0
+      ],
+      "afterfire_weights": [
+        1
+      ],
+      "afterfire_positive_s": 0.0013,
+      "afterfire_negative_s": 0.0034,
+      "afterfire_state_base": 0,
+      "afterfire_state_factor": 0,
+      "identity_source_url": "https://autohistorypreservationsociety.org/wp-content/uploads/1969-DODGE-AMA-Specs-Coronet-Super-Bee-Charger-REV-Pg-1-33.pdf#page=5",
+      "provenance": "B27 ENGINEERING_SYNTHETIC_CANDIDATE. Period Dodge sheets establish the optional 426 identity, cylinder numbering, firing order and dual exhaust equipment. Equal ignition spacing follows the modeled four-stroke V8. Pressure, charge, propagation, gain and radiation are synthetic. Acoustic calibration and a native reference are pending.",
+      "sample_semantics": "analytic Q mean over sample interval with start timestamp",
+      "source_route": "Independent B Web pressure events and causal naturally aspirated charge into existing Frozen radiation",
+      "sourceFamily": "batch2",
+      "vehicleSpecification": {
+        "catalogStatus": "TARGET_LOCKED",
+        "readinessStatus": "FACTORY_IDENTITY_VERIFIED",
+        "acousticCalibrationStatus": "UNVERIFIED",
+        "year": 1969,
+        "trim": "Dodge Charger R/T with factory optional 426 Street HEMI",
+        "engine": "426 Street HEMI",
+        "induction": "naturally aspirated with two Carter AFB four-barrel carburetors",
+        "displacementCubicInches": 426,
+        "bankAngleDegrees": 90,
+        "firingOrder": [
+          1,
+          8,
+          4,
+          3,
+          6,
+          5,
+          7,
+          2
+        ],
+        "leftBankFrontToRear": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "rightBankFrontToRear": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "exhaustEquipment": "Dual exhaust with two reverse-flow mufflers and two resonators",
+        "factoryIdleRpm": 800,
+        "advertisedPeakPowerRpm": 5000,
+        "virtualWebRangeRpm": [
+          800,
+          5500
+        ],
+        "virtualWebRangeBasis": "Preview floor matches the published idle speed. The 5500 rpm cap is an engineering assumption.",
+        "transmission": "Factory four-speed manual and automatic were offered. This source models engine demand without a selected transmission.",
+        "source": {
+          "ignition": "https://autohistorypreservationsociety.org/wp-content/uploads/1969-DODGE-AMA-Specs-Coronet-Super-Bee-Charger-REV-Pg-1-33.pdf#page=6",
+          "exhaust": "https://autohistorypreservationsociety.org/wp-content/uploads/1969-DODGE-AMA-Specs-Coronet-Super-Bee-Charger-REV-Pg-1-33.pdf#page=10",
+          "carburetionAndIdle": "https://autohistorypreservationsociety.org/wp-content/uploads/1969-DODGE-AMA-Specs-Coronet-Super-Bee-Charger-REV-Pg-1-33.pdf#page=12"
+        }
+      }
+    },
+    "ram_2500_2019_cummins": {
+      "vehicle_id": "ram_2500_2019_cummins",
+      "display_name": "2019 Ram 2500 Heavy Duty · 6.7L Cummins · 68RFE 6AT",
+      "cylinders": 6,
+      "nominal_displacement_l": 6.69,
+      "physical_banks": 1,
+      "bank_mix_weights": [
+        1,
+        0
+      ],
+      "pulse_profile": "identity_bin_integrated_Q",
+      "gain": 11,
+      "bank_sequence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "phase_degrees": [
+        0,
+        120,
+        240,
+        360,
+        480,
+        600
+      ],
+      "runner_delay_s": [
+        0.00054,
+        0.00083,
+        0.00067,
+        0.00107,
+        0.00075,
+        0.00094
+      ],
+      "bank_cavity_s": [
+        0.0027,
+        0.0027
+      ],
+      "bank_reflection": 0.17,
+      "collector_s": 0.0054,
+      "collector_reflection": 0.24,
+      "dynamic_kind": "boost_proxy",
+      "tau_rise_s": 0.36,
+      "tau_fall_s": 0.58,
+      "initial_state": "first_consumed_target",
+      "state_load_weight": 0,
+      "state_throttle_weight": 0,
+      "state_rpm_base": 0,
+      "state_rpm_weight": 0,
+      "positive_base_s": 0.00225,
+      "positive_state_s": 0.00044,
+      "negative_base_s": 0.0042,
+      "negative_state_s": 0.00087,
+      "main_base": 0.88,
+      "main_state": 0.24,
+      "release_delay_s": 0.0061,
+      "release_positive_s": 0.002,
+      "release_negative_s": 0.0054,
+      "release_base": 0.035,
+      "release_state": 0.071,
+      "rpm_range": [
+        700,
+        3000
+      ],
+      "afterfire_enabled": false,
+      "afterfire_delays_s": [
+        0
+      ],
+      "afterfire_weights": [
+        1
+      ],
+      "afterfire_positive_s": 0.001,
+      "afterfire_negative_s": 0.002,
+      "afterfire_state_base": 0,
+      "afterfire_state_factor": 0,
+      "identity_source_url": "https://s3.amazonaws.com/chryslermedia.iconicweb.com/mediasite/specs/2019_RAM_2500_3500_HD_SPECb9pubslq0dtc0jv02h78j270gk.pdf#page=2",
+      "provenance": "B27 ENGINEERING_SYNTHETIC_CANDIDATE. Factory source confirms standard-output turbo-diesel inline six. The single modeled exhaust group, timing slots, acoustic parameters and operating range are engineering assumptions. Factory firing order and acoustic calibration are pending.",
+      "sample_semantics": "analytic Q mean over sample interval with start timestamp",
+      "source_route": "Independent B Web pressure events and causal charge -> existing Frozen radiation. No native reference for this profile.",
+      "sourceFamily": "batch2",
+      "vehicleSpecification": {
+        "catalogStatus": "TARGET_LOCKED",
+        "readinessStatus": "SPEC_UNVERIFIED",
+        "year": 2019,
+        "trim": "2500 Heavy Duty pickup, standard output",
+        "engine": "6.7L Cummins Turbo Diesel I6",
+        "transmission": "68RFE 6AT",
+        "ratedPowerHp": 370,
+        "ratedPowerRpm": 2800,
+        "peakTorqueLbFt": 850,
+        "peakTorqueRpm": 1700,
+        "maxHighIdleRpm": 3200,
+        "virtualWebRangeRpm": [
+          700,
+          3000
+        ],
+        "source": "https://s3.amazonaws.com/chryslermedia.iconicweb.com/mediasite/specs/2019_RAM_2500_3500_HD_SPECb9pubslq0dtc0jv02h78j270gk.pdf#page=4"
+      }
+    },
+    "panigale_v2_955": {
+      "vehicle_id": "panigale_v2_955",
+      "display_name": "Ducati Panigale V2 · 955 Superquadro · 2020–2024",
+      "architecture": "piston",
+      "sourceFamily": "batch2",
+      "cylinders": 2,
+      "nominal_displacement_l": 0.955,
+      "rpm_range": [
+        1300,
+        11000
+      ],
+      "physical_banks": 2,
+      "bank_mix_weights": [
+        0.52,
+        0.48
+      ],
+      "pulse_profile": "identity_bin_integrated_Q",
+      "gain": 5.5,
+      "bank_sequence": [
+        1,
+        2
+      ],
+      "phase_degrees": [
+        0,
+        270
+      ],
+      "runner_delay_s": [
+        0.00061,
+        0.00091
+      ],
+      "bank_cavity_s": [
+        0.00157,
+        0.00206
+      ],
+      "bank_reflection": 0.29,
+      "collector_s": 0.00314,
+      "collector_reflection": 0.26,
+      "dynamic_kind": "na_charge_proxy",
+      "tau_rise_s": 0.045,
+      "tau_fall_s": 0.105,
+      "initial_state": "first_consumed_target",
+      "state_load_weight": 0.69,
+      "state_throttle_weight": 0.26,
+      "state_rpm_base": 0.86,
+      "state_rpm_weight": 0.14,
+      "positive_base_s": 0.00108,
+      "positive_state_s": 0.00018,
+      "negative_base_s": 0.0022,
+      "negative_state_s": 0.00031,
+      "main_base": 0.91,
+      "main_state": 0.23,
+      "release_delay_s": 0.00274,
+      "release_positive_s": 0.00091,
+      "release_negative_s": 0.00214,
+      "release_base": 0.014,
+      "release_state": 0.022,
+      "afterfire_enabled": false,
+      "afterfire_delays_s": [
+        0
+      ],
+      "afterfire_weights": [
+        0.04
+      ],
+      "afterfire_positive_s": 0.0009,
+      "afterfire_negative_s": 0.0021,
+      "afterfire_state_base": 1,
+      "afterfire_state_factor": 0,
+      "identity_source_url": "https://www.ducati.com/ca/en/bikes/panigale/panigale-v2-my24",
+      "provenance": "B27 ENGINEERING_SYNTHETIC_CANDIDATE. Ducati confirms the stock 955 cc 90-degree Superquadro geometry and 2-1-2-1 exhaust topology. The 270/450-degree combustion schedule is inferred from the shared crankpin and the assumed four-stroke cam phase. Exhaust delays, reflections, charge, pulse shapes, gain and release are DSP proxies.",
+      "sample_semantics": "analytic Q mean over sample interval with start timestamp",
+      "source_route": "Independent B Web pressure events and causal charge -> existing Frozen radiation",
+      "vehicleSpecification": {
+        "catalogStatus": "TARGET_LOCKED",
+        "readinessStatus": "SPEC_UNVERIFIED",
+        "modelYears": [
+          2020,
+          2024
+        ],
+        "trim": "Stock road-going Ducati Panigale V2 955 Superquadro",
+        "marketBasis": "Ducati MY20 Thai market and MY24 Canadian full-power road-going model",
+        "engine": "955 cc Superquadro naturally aspirated, liquid-cooled 90-degree L-twin",
+        "transmission": "6-speed",
+        "bankAngleDeg": 90,
+        "boreMm": 100,
+        "strokeMm": 60.8,
+        "compressionRatio": 12.5,
+        "maximumPowerKw": 114,
+        "maximumPowerRpm": 10750,
+        "maximumTorqueNm": 104,
+        "maximumTorqueRpm": 9000,
+        "exhaustDescription": "Stock 2-1-2-1 exhaust, two catalytic converters and two lambda probes",
+        "crankCycleDeg": 720,
+        "ignitionIntervalsDeg": [
+          270,
+          450
+        ],
+        "cylinderLabels": [
+          "front/horizontal",
+          "rear/vertical"
+        ],
+        "virtualWebRangeRpm": [
+          1300,
+          11000
+        ],
+        "geometryUrl": "https://www.ducati.com/th/th/bikes/panigale-v2-2020",
+        "crankshaftDrawingUrl": "https://www.corsa-jp.com/ducati/service/partslist/2021_model/SPC_-_PANIGALE_V2_-_JP_-_MY21.pdf#page=44"
+      }
+    },
+    "taycan_turbo_s": {
+      "vehicle_id": "taycan_turbo_s",
+      "display_name": "Porsche Taycan Turbo S · 双电机 · 后轴两速",
+      "architecture": "electric_motor",
+      "sourceFamily": "electric",
+      "physical_banks": 1,
+      "afterfire_enabled": false,
+      "rpm_range": [
+        800,
+        5200
+      ],
+      "control_semantics": "normalized_virtual_demand_speed_not_motor_rpm",
+      "source_route": "Independent B Web dual electric motor tone synthesis into the shared live output guard",
+      "provenance": "B27 ENGINEERING_SYNTHETIC_CANDIDATE. Launch-generation transfer topology uses Porsche's approximate reductions. Control mapping, shift law, harmonic orders, regen texture and transfer gains are synthetic.",
+      "vehicleSpecification": {
+        "catalogStatus": "TARGET_LOCKED",
+        "readinessStatus": "SPEC_UNVERIFIED",
+        "marketBasis": "Porsche international/EU launch material (September 2019)",
+        "trim": "Porsche Taycan Turbo S launch generation",
+        "frontMotor": "liquid-cooled permanently excited synchronous motor with hairpin windings",
+        "rearMotor": "liquid-cooled permanently excited synchronous motor with hairpin windings",
+        "frontActiveLengthMm": 160,
+        "frontActiveDiameterMm": 190,
+        "rearActiveLengthMm": 210,
+        "rearActiveDiameterMm": 245,
+        "frontTransmission": "single-speed coaxial planetary reduction",
+        "rearTransmission": "two-speed reduction with a shiftable planetary gear set",
+        "frontReductionApprox": 8,
+        "rearReductionApprox": [
+          15,
+          8
+        ],
+        "maximumLaunchOverboostKw": 560,
+        "maximumLaunchTorqueNm": 1050,
+        "maximumRecuperationKw": 265,
+        "powertrainUrl": "https://newsroom.porsche.com/en/products/taycan/powertrain-18555.html",
+        "technicalDataUrl": "https://download.newsroom.porsche.com/dam/jcr%3A9ca8d085-14c8-4016-a865-ad0d8d29edc1/PAG_TaycanTurboS_EN.pdf#page=1",
+        "launchReleaseUrl": "https://newsroom.porsche.com/en/2019/products/porsche-taycan-world-premiere-live-all-electric-sports-car-18445.html"
+      },
+      "electric_model": {
+        "front_hz_per_ratio": 83,
+        "rear_hz_per_ratio": 119,
+        "upshift_speed": 0.44,
+        "downshift_speed": 0.33,
+        "shift_s": 0.115,
+        "regen_full_slope_per_s": 0.7,
+        "regen_smoothing_s": 0.028,
+        "motion_fade_speed": 0.055
+      }
+    }
+  },
+  "compatibility": {
+    "classification": "SYNTHETIC_ENGINEERING_ONLY",
+    "duration_s": 24,
+    "fs": 48000,
+    "frame_samples": 960,
+    "knots": [
+      [
+        0,
+        800,
+        0.12,
+        0.16
+      ],
+      [
+        4,
+        800,
+        0.12,
+        0.16
+      ],
+      [
+        6,
+        1800,
+        0.28,
+        0.32
+      ],
+      [
+        12,
+        5200,
+        0.6,
+        0.65
+      ],
+      [
+        12.2,
+        5040,
+        0.02,
+        0.05
+      ],
+      [
+        17,
+        1200,
+        0.02,
+        0.05
+      ],
+      [
+        20,
+        800,
+        0.12,
+        0.16
+      ],
+      [
+        24,
+        800,
+        0.12,
+        0.16
+      ]
+    ],
+    "knot_columns": [
+      "time_s",
+      "rpm",
+      "throttle",
+      "load"
+    ],
+    "interpolation": "piecewise_linear_with_per_frame_derivatives",
+    "afterfire": [
+      {
+        "time_s": 12.6,
+        "bank": 1,
+        "fraction": 0.8
+      },
+      {
+        "time_s": 13.5,
+        "bank": 2,
+        "fraction": 0.5
+      },
+      {
+        "time_s": 14.8,
+        "bank": 1,
+        "fraction": 0.3
+      }
+    ],
+    "afterfire_duration_s": 0.005,
+    "afterfire_kernel": "positive_first_difference_sin4_normalized_fixed_grid",
+    "afterfire_reference_s": 12,
+    "safety_drive_scale": 0.75,
+    "extension_classification": "SOURCE_CONFIG_EXTENDED_TRACE_24S",
+    "source_scale_reason": "Full-trajectory scale-1 prediction exceeded PCM full scale. All four new source drives fixed at 0.75 before MATLAB execution.",
+    "thermal_state": "warm_engine_assumption_no_thermal_solver",
+    "gear_native": false,
+    "time_origin_s": 0,
+    "end_boundary": "half_open_0_to_24_seconds"
+  }
+}

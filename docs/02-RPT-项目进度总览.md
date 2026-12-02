@@ -40,3 +40,11 @@
 | GT-R R35 | NOT_STARTED | NOT_RUN | NOT_RUN | PENDING_HUMAN |
 | C63 W204 | ACTIVE | NOT_RUN | NOT_RUN | PENDING_HUMAN |
 | Supra JZA80 | NOT_STARTED | NOT_RUN | NOT_RUN | PENDING_HUMAN |
+
+## B 方案网页工程预览
+
+更新于 2026-12-02。本机主分支已接入 14/20 款工程候选，另有 6 款待原始名单确认。此项独立于 Android 里程碑。
+
+待验收：浏览器欠载、回调 CPU、物理延迟、真机传感器、原生对照与人耳听感。网站待验收后发布。
+
+[架构、车型与验收](../docs/01-architecture/02-vico-web-b.md) · [本机接入记录](../docs/变更记录/B-20261202-01.md)

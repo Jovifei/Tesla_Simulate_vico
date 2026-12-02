@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN" data-appearance="cyber" data-cluster="touring"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0e11"><title>VICO B · 声浪模拟</title><link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="stylesheet" href="./style.css"><script src="./src/appearance.js"></script><script src="./src/cockpit.js" defer></script><script src="./src/factory-display.js" defer></script></head><body><header class="topbar">
+<a aria-label="返回 VICO 车库" class="brand" href="#/garage"><span class="brand-mark">V</span>VICO<small>INSTRUMENT ATELIER</small></a>
+<span class="preview-tag"><i></i><span>B 方案 · 加速度声浪模拟</span></span>
+<div class="top-tools"><div aria-label="明暗主题" class="appearance-switch" role="group"><button aria-pressed="true" class="theme-button" data-appearance-choice="cyber" type="button"><span class="swatch">◐</span>深色</button><button aria-pressed="false" class="theme-button" data-appearance-choice="minimal" type="button"><span class="swatch">◑</span>浅色</button></div><button aria-label="切换全屏" hidden="" id="fullscreen" type="button">⛶ 全屏</button></div>
+</header>
+<main>
+<section class="garage" id="garage">
+<div class="garage-intro"><div><h1>每一程，<em>都有性格。</em></h1><p>看车身选车型，进入驾驶台试听声浪。</p></div><div class="garage-index"><strong id="vehicle-count"></strong><span>声音车型</span></div></div>
+<div aria-label="车型图片" class="mode-tabs garage-artwork" role="group">
+  <button aria-pressed="true" type="button" data-artwork="showroom">展台渲染</button>
+  <button aria-pressed="false" type="button" data-artwork="photo">实拍照片</button>
+</div>
+<p id="garage-error" role="status"></p>
+<div aria-label="声音车型" class="vehicle-grid" id="vehicles"><p>正在准备车型…</p></div>
+<div class="garage-footer"><span>停车调试或由乘客操作</span><details class="photo-credits"><summary>图片来源与许可</summary><p>展台图为参照实拍制作的 AI 渲染。下方列出每辆车的实拍来源与许可。</p><ul id="photo-credit-list"></ul></details></div>
+</section>
+<section class="drive" hidden="" id="drive">
+<div class="drive-heading"><button class="back" id="back-garage" type="button">← 车库</button><div class="vehicle-heading"><div class="eyebrow">SOUND PROFILE / 声音车型</div><h1 id="vehicle-name">等待选择车型</h1></div><span class="status" id="play-status" role="status">未开始</span><button aria-controls="settings" aria-expanded="false" id="settings-toggle" type="button">设置 / 诊断</button></div>
+<div class="toolbar"><div aria-label="输入模式" class="mode-tabs" role="group"><button aria-pressed="true" data-mode="motion" id="mode-motion">加速度</button><button aria-pressed="false" data-mode="demo" id="mode-demo">演示</button><button aria-pressed="false" data-mode="manual" id="mode-manual">手动</button><button aria-pressed="false" data-mode="gps" id="mode-gps">GPS 实验</button></div><span class="chip" id="mode-tag">MOTION · 加速度驱动虚拟声浪</span><div id="display-controls" class="r4-style-control"><label for="display-style">仪表</label><select aria-label="显示预设，不改变声库" id="display-style"><option value="auto">跟随声音车型</option><option value="mercedes">Mercedes · W204</option><option value="bmw">BMW M · 经典双圆</option><option value="audi">Audi · 双圆座舱</option><option value="vw">VW GTI · 中央转速</option><option value="honda">Honda S2000 · 半圆转速</option></select></div><div id="cluster-controls" aria-label="仪表布局" class="cluster-switch" role="group"><button aria-pressed="true" data-cluster-choice="touring" type="button">车型仪表</button><button aria-pressed="false" data-cluster-choice="digital" type="button">大数字</button></div></div>
+<div aria-label="原创虚拟仪表，模型数值不是真实车辆数据" class="instrument r4-shell" id="combustion-instrument"><div class="r4-stage-top"><span id="instrument-style">车型仪表</span><span id="speed-label">模型速度 · 非真实车辆仪表</span><span id="input-state">等待开始</span></div><div aria-live="off" class="r4-stage" id="r4-stage"></div></div>
+<div class="instrument r4-shell" id="electric-instrument" hidden>
+  <div class="r4-stage-top"><span>双电机 · 虚拟工况</span><span>模型估算</span></div>
+  <dl class="electric-gauges"><div><dt>虚拟驱动需求</dt><dd id="electric-demand">—</dd></div>
+    <div><dt>速度</dt><dd id="electric-speed">—</dd></div></dl>
+</div>
+<div class="signal-row"><i class="status-dot"></i><span id="signal">点击开始后才启动音频</span><span id="sample-rate">— Hz</span></div>
+<div class="control-deck"><div id="motion-controls" class="motion-panel">
+ <div class="motion-head"><strong>加速度驱动 · B</strong><span id="motion-status" role="status" aria-live="polite">尚未授权校准</span></div>
+ <p>停车固定手机或设备，选择车辆前进对应的设备轴和正负方向。静止校准 5 秒，再确认方向。</p>
+ <div class="motion-actions"><label>前向轴 <select id="motion-axis" aria-label="设备前向轴"><option value="y">Y（手机长边）</option><option value="x">X（手机短边）</option><option value="z">Z（垂直屏幕）</option></select></label><label>前向符号 <select id="motion-sign" aria-label="设备前向符号"><option value="1">正向 +</option><option value="-1">反向 −</option></select></label></div>
+ <p>校准后，在安全位置沿所选前向移动设备，核对加速为正，再点确认。安装方向改变后需要重校准。</p>
+ <p>前向线性加速度：<strong id="motion-value">—</strong>。匀速时驱动需求回落。加速度模式不测量真实车速或挡位。</p>
+ <div class="motion-actions"><button id="motion-start" type="button">授权传感器并静止校准</button><button id="motion-confirm" type="button" hidden>已核对前向为正 · 确认</button><button id="motion-stop" type="button">停止传感器</button></div>
+ <small>仅在本机内存使用，不保存或上传。需要 HTTPS 和浏览器线性加速度支持；无数据、过期或页面隐藏立即停声。</small>
+</div><div id="demo-controls" hidden><div aria-label="演示场景" class="scenario-grid" role="group"><button data-scenario="launch" type="button"><span>起步</span><small>60 km/h</small></button><button data-scenario="cruise" type="button"><span>巡航</span><small>80 km/h</small></button><button data-scenario="overspeed" type="button"><span>高速</span><small>144 km/h</small></button><button data-scenario="decel" type="button"><span>减速</span><small>→ 0</small></button></div></div>
+<div hidden="" id="manual-controls"><label class="field" for="target">目标速度 <output id="target-value">0 km/h</output></label><input aria-label="手动目标速度" id="target" max="144" min="0" step="1" type="range" value="0"/><small class="manual-foot">目标与当前值分开；拖动不会启动播放。</small></div>
+<div hidden="" id="gps-controls"><button id="gps" type="button">授权定位</button><div><p id="gps-status">未请求定位</p><small>使用设备报告速度；不上传坐标。GPS 实验，非 Android REAL。</small></div></div>
+<button hidden aria-pressed="false" class="pedal" id="pedal" type="button">按住加速 <span>松开减速 / HOLD</span></button></div>
+<div aria-live="polite" class="message" id="message" role="status">使用加速度前先校准设备，再主动开始声音。</div>
+<p id="source-qualification" class="input-note" hidden>RX-7 双转子合成候选。原生 B 对照和车型听感待验证。</p>
+<div class="actions"><div class="volume-control"><label for="volume">声浪音量 <output id="volume-value">20%</output></label><input aria-label="声浪音量" id="volume" max="70" min="0" step="1" type="range" value="20"/></div><span class="action-note">停车或乘客操作</span><button class="primary" disabled="" id="start" type="button"><b>开始声浪</b><span>▶</span></button><button class="danger" id="stop" type="button">立即停止 <span>ESC</span></button></div>
+<aside aria-label="设置与诊断" hidden="" id="settings"><h2>声音与显示</h2>
+<p class="input-note">音量只控制播放。运动数据用于推算虚拟工况。</p><p class="input-note">欠载仍待解决。CPU、物理延迟、手机/车机和人耳验收仍待完成。加速度模式需要设备提供线性加速度。</p><p id="visual-message" role="status"></p><div id="diagnostic-panel"><details><summary>诊断与本地导出</summary><pre id="diagnostics">尚无运行统计</pre><button id="export" type="button">导出诊断 JSON</button></details></div>
+</aside>
+</section>
+</main>
+<footer><span>VICO / JOVI · INSTRUMENT ATELIER</span><button hidden="" id="demo">返回演示</button><span id="build-id">正在读取构建身份</span><a href="./README.md" target="_blank" rel="noopener">B 声源与验收说明</a><span>网页软件通过 ≠ 实体设备或人耳验收</span></footer>
+<script type="module" src="./src/app.mjs"></script></body></html>
