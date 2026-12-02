@@ -1,0 +1,2 @@
+# Preserve verified source bytes and allow CRLF carried by the original assets.
+* -text whitespace=cr-at-eol

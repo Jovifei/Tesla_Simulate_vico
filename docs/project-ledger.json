@@ -417,5 +417,21 @@
     "tests": "Android285/0fail/29skip; Python120/0fail/4skip; WindowsN2 44/0fail/0skip",
     "device": "INSTALL_AND_STARTUP_PASS; ACOUSTIC_NOT_RUN; HUMAN_NOT_RUN",
     "report": "docs/vico-main-integration-20261003.md"
+  },
+  "sound_b_web_local_main_20261202": {
+    "date": "2026-12-02",
+    "change_id": "B-20261202-01",
+    "status": "LOCAL_WEB_SOURCE_INTEGRATION_REALTIME_AND_ACOUSTIC_ACCEPTANCE_OPEN",
+    "source_candidate_manifest_sha256": "c59efcee8add0f67650f998eebe1bbde68b5c803f526fde81b477e7b13862494",
+    "integrated_manifest_sha256": "474c42356b9882df69fa0fa6a79b1662cbb983fdeb7c840ae7a8647cdc3f6ec5",
+    "config_sha256": "443a64d6e78140696542cc9eead009d8ebe54f1d857d8f6aa46522f94802b110",
+    "vehicles": 14,
+    "open_vehicle_identities": 6,
+    "source_entry": "vico_web_b/README.md",
+    "evidence": "docs/变更记录/B-20261202-01.md",
+    "tests": "37 local Node tests plus exact browser-runtime assets",
+    "realtime": "Underrun, browser callback CPU and measured physical latency open",
+    "acoustic": "Native equivalence, real devices and listening open",
+    "deployment": "NOT_DEPLOYED"
   }
 }
