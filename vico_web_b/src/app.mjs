@@ -1,20 +1,21 @@
 import {AudioSession} from './session.mjs';
 import {CONFIG_SHA256} from './identity.mjs';
+import {VEHICLE_PHOTOS} from './vehicle-photos.mjs';
 import {MotionInput} from './motion-input.mjs';
 import {EXPANSION, remapVehicleControls} from './vehicle-controls.mjs';
 import {applyVehicleLoadLimit, speedControls, gpsSpeed} from './input-model.mjs';
 
 const $ = id => document.getElementById(id);
 const cars = [
-  {id:'c63_w204_v6', key:'c63_w204', name:'Mercedes-AMG C63 · W204', kind:'V8', line:'C63'},
-  {id:'hellcat_v6', key:'hellcat_storage', name:'Dodge Challenger · Hellcat', kind:'V8', line:'HEMI'},
-  {id:'ferrari_458', key:'ferrari_458', name:'Ferrari 458 Italia', kind:'V8', line:'458'},
-  {id:'lfa', key:'lexus_lfa', name:'Lexus LFA', kind:'V10', line:'LFA'},
-  {id:'gtr_r35', key:'gtr_r35', name:'Nissan GT-R · R35', kind:'V6', line:'R35'},
-  {id:'supra_jza80', key:'supra_jza80', name:'Toyota Supra · JZA80', kind:'I6', line:'A80'},
-  {id:'aventador_lp700', key:'aventador_lp700', name:'Lamborghini Aventador · LP700-4', kind:'V12', line:'LP700'},
-  {id:'rx7_fd', key:'rx7_fd', name:'Mazda RX-7 · FD', kind:'双转子', line:'13B', syntheticCandidate:true},
-  {id:'m4_f82_s55_stock', key:'m4_f82_s55_stock', name:'BMW M4 · F82 6MT', kind:'I6', line:'M4', qualification:'M4 S55 原厂 6MT 基线的工程合成候选。原生 B 对照和车型听感待验证。'},
+  {id:'c63_w204_v6', key:'c63_w204', name:'Mercedes-AMG C63 · W204', kind:'V8'},
+  {id:'hellcat_v6', key:'hellcat_storage', name:'Dodge Challenger · Hellcat', kind:'V8'},
+  {id:'ferrari_458', key:'ferrari_458', name:'Ferrari 458 Italia', kind:'V8'},
+  {id:'lfa', key:'lexus_lfa', name:'Lexus LFA', kind:'V10'},
+  {id:'gtr_r35', key:'gtr_r35', name:'Nissan GT-R · R35', kind:'V6'},
+  {id:'supra_jza80', key:'supra_jza80', name:'Toyota Supra · JZA80', kind:'I6'},
+  {id:'aventador_lp700', key:'aventador_lp700', name:'Lamborghini Aventador · LP700-4', kind:'V12'},
+  {id:'rx7_fd', key:'rx7_fd', name:'Mazda RX-7 · FD', kind:'双转子', syntheticCandidate:true},
+  {id:'m4_f82_s55_stock', key:'m4_f82_s55_stock', name:'BMW M4 · F82 6MT', kind:'I6', qualification:'M4 S55 原厂 6MT 基线的工程合成候选。原生 B 对照和车型听感待验证。'},
   ...EXPANSION.map(car => ({...car, id:car.key, qualification:car.electric
     ? '双电机工程声源；驱动需求和回收响应为模型推算。'
     : '本车型的独立工程合成候选，原厂声音对照和听感待验证。'})),
@@ -110,14 +111,63 @@ function switchMode(next) {
   $('message').textContent = mode === 'motion' ? '请停车固定设备并校准。没有有效传感器时保持停声。' : '输入模式已切换，请主动开始；GPS需另行授权。';
   refreshStart(); instrument(null, true);
 }
-for (const car of cars) {
-  const card = document.createElement('button'); card.className = 'vehicle-card'; card.dataset.key = car.id;
-  for (const [cls,text] of [['kind',car.kind + ' / B'],['car-line',car.line],['title',car.name],
-    ['meta',(car.qualification ? '工程合成候选' : car.syntheticCandidate ? '转子合成候选' : 'B 独立声源') + (car.electric ? ' · 虚拟驱动需求' : ' · 虚拟 ' + (car.rpmRange?.[0] ?? 800) + '–' + car.redlineRpm + ' rpm')]]) {
-    const span = document.createElement('span'); span.className = cls; span.textContent = text; card.append(span);
+for (const [index, car] of cars.entries()) {
+  const photo = VEHICLE_PHOTOS[car.key];
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'vehicle-card';
+  card.dataset.key = car.id;
+
+  const frame = document.createElement('span');
+  frame.className = 'vehicle-photo';
+  const img = document.createElement('img');
+  img.alt = '';
+  img.width = photo.width;
+  img.height = photo.height;
+  img.loading = index < 3 ? 'eager' : 'lazy';
+  img.decoding = 'async';
+  const fallback = document.createElement('span');
+  fallback.className = 'photo-fallback';
+  fallback.textContent = '照片暂不可用';
+  fallback.hidden = true;
+  img.addEventListener('error', () => {
+    img.hidden = true;
+    fallback.hidden = false;
+  }, {once:true});
+  img.src = './assets/vehicles/' + car.key + '.webp';
+  frame.append(img, fallback);
+
+  const info = document.createElement('span');
+  info.className = 'vehicle-info';
+  const name = document.createElement('span');
+  name.className = 'title';
+  name.textContent = car.name;
+  const meta = document.createElement('span');
+  meta.className = 'meta';
+  meta.textContent = car.kind + (car.electric
+    ? ' · 虚拟驱动需求'
+    : ' · 虚拟 ' + (car.rpmRange?.[0] ?? 800) + '–' + car.redlineRpm + ' rpm');
+  info.append(name, meta);
+  if (photo.caption) {
+    const note = document.createElement('span');
+    note.className = 'vehicle-photo-note';
+    note.textContent = photo.caption;
+    info.append(note);
   }
+  card.append(frame, info);
   card.addEventListener('click', () => { location.hash = '#/drive/' + car.id; });
   $('vehicles').append(card);
+
+  const credit = document.createElement('li');
+  const source = document.createElement('a');
+  source.href = photo.sourceUrl;
+  source.textContent = car.name;
+  const license = document.createElement('a');
+  license.href = photo.licenseUrl;
+  license.textContent = photo.license;
+  credit.append(source, ' · ' + photo.title + ' · ' + photo.author + ' · ', license, ' · ' + photo.changes);
+  if (photo.depiction) credit.append('。' + photo.depiction);
+  $('photo-credit-list').append(credit);
 }
 for (const value of ['motion','demo','manual','gps']) $('mode-' + value).addEventListener('click', () => switchMode(value));
 $('motion-start').addEventListener('click', () => {
@@ -217,5 +267,5 @@ setInterval(() => {
 }, 20);
 $('vehicles').replaceChildren(...$('vehicles').querySelectorAll('.vehicle-card'));
 $('vehicle-count').textContent = String(cars.length).padStart(2, '0');
-$('build-id').textContent = 'B27 · 独立本机预览';
+$('build-id').textContent = 'B27 · 本机照片车库';
 route();

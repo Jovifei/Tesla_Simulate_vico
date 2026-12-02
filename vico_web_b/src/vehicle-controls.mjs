@@ -5,11 +5,11 @@ export const LEGACY_VEHICLES = Object.freeze([
 ]);
 
 export const EXPANSION = Object.freeze([
-  {key:'gt3_rs_992', name:'Porsche 911 GT3 RS · 992', kind:'F6', line:'GT3 RS', rpmRange:[800, 9000]},
-  {key:'charger_rt_1969_426', name:'Dodge Charger R/T · 1969 426 HEMI', kind:'V8', line:'426', rpmRange:[800, 5500]},
-  {key:'ram_2500_2019_cummins', name:'Ram 2500 · 2019 6.7 Cummins', kind:'柴油 I6', line:'RAM HD', rpmRange:[700, 3000]},
-  {key:'panigale_v2_955', name:'Ducati Panigale V2 · 955', kind:'L2', line:'V2', rpmRange:[1300, 11000]},
-  {key:'taycan_turbo_s', name:'Porsche Taycan Turbo S', kind:'双电机', line:'TAYCAN', rpmRange:[800, 5200], electric:true},
+  {key:'gt3_rs_992', name:'Porsche 911 GT3 RS · 992', kind:'F6', rpmRange:[800, 9000]},
+  {key:'charger_rt_1969_426', name:'Dodge Charger R/T · 1969 426 HEMI', kind:'V8', rpmRange:[800, 5500]},
+  {key:'ram_2500_2019_cummins', name:'Ram 2500 · 2019 6.7 Cummins', kind:'柴油 I6', rpmRange:[700, 3000]},
+  {key:'panigale_v2_955', name:'Ducati Panigale V2 · 955', kind:'L2', rpmRange:[1300, 11000]},
+  {key:'taycan_turbo_s', name:'Porsche Taycan Turbo S', kind:'双电机', rpmRange:[800, 5200], electric:true},
 ].map(car => Object.freeze({...car, rpmRange:Object.freeze(car.rpmRange)})));
 
 export const LIVE_VEHICLES = Object.freeze([...LEGACY_VEHICLES, ...EXPANSION.map(car => car.key)]);

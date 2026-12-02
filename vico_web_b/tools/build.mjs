@@ -3,6 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {EXPANSION, LIVE_VEHICLES, matchesCommandRange} from '../src/vehicle-controls.mjs';
+import {VEHICLE_PHOTOS} from '../src/vehicle-photos.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const destination = path.join(root, 'dist');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -19,6 +20,10 @@ for (const {key, electric} of EXPANSION) {
     throw new Error('Vehicle settings mismatch: ' + key);
   }
 }
+if (Object.keys(VEHICLE_PHOTOS).sort().join() !== keys.join()) throw new Error('Expected one photo per vehicle');
+const photoPath = 'assets/vehicles';
+await fs.mkdir(path.join(destination, photoPath), {recursive:true});
+files.push(...keys.map(key => photoPath + '/' + key + '.webp'));
 const manifest = {schema:'vico.web.b.build.v1', configSha256:sha(configBytes), files:{}};
 // Explicit allowlist: no old banks, recordings, rejected sources or diagnostic server.
 for (const name of files) {

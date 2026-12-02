@@ -6,7 +6,7 @@ if(args.includes('--help')){console.log('node vico_web/tools/serve.mjs --root DI
 const get=k=>args[args.indexOf(k)+1];if(!args.includes('--root'))throw new Error('--root required');
 const root=await fs.realpath(path.resolve(get('--root'))),port=args.includes('--port')?Number(get('--port')):4173;
 if(!Number.isInteger(port)||port<1024||port>65535)throw new Error('Invalid port');
-const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.wav':'audio/wav'};
+const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.wav':'audio/wav','.webp':'image/webp'};
 const server=createServer(async(req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Cache-Control','no-cache');
   res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'");
