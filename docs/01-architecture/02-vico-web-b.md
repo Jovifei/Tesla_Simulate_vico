@@ -12,7 +12,7 @@ npm --prefix vico_web_b run build
 npm --prefix vico_web_b run serve
 ```
 
-打开 `http://127.0.0.1:10233/`。服务器只监听回环地址。默认端口被占用时，在 `vico_web_b` 目录执行 `node tools/serve.mjs --root dist --port 10245`，并使用对应地址。车库路由为 `#/garage`，驾驶台由车库卡片进入。早期车型的 URL 标识和配置键有历史差异。车库按配置键加载本机 WebP，图源和许可来自 `vico_web_b/src/vehicle-photos.mjs`，可在车库页底展开。缩放和格式转换后的照片沿用各自许可。
+打开 `http://127.0.0.1:10233/`。服务器只监听回环地址。默认端口被占用时，在 `vico_web_b` 目录执行 `node tools/serve.mjs --root dist --port 10245`，并使用对应地址。车库路由为 `#/garage`，驾驶台由车库卡片进入。早期车型的 URL 标识和配置键有历史差异。车库按配置键加载本机 WebP。默认显示圆盘展台渲染，可切换实拍照片，两个视图共用车名和驾驶台入口。图源和许可来自 `vico_web_b/src/vehicle-photos.mjs`，可在车库页底展开。
 
 - 演示输入提供固定起步、巡航、加速与减速工况。手动输入由虚拟速度控制。
 - 加速度输入需要支持线性 DeviceMotion 的安全上下文。停车固定设备，选择正向轴和符号。静止校准 5 秒，按提示核对方向，再点击开始。首个线性样本等待上限 6 秒，样本超过 300 毫秒即失效。该模式只生成虚拟驱动工况，车速和挡位保持未知。

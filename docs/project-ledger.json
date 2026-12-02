@@ -434,6 +434,14 @@
       "ownership": "Licensed real photographs with individual source and credits",
       "evidence": "docs/变更记录/B-20261202-03.md"
     },
+    "garage_showroom": {
+      "change_id": "B-20261202-04",
+      "count": 14,
+      "default_view": "showroom",
+      "manifest_sha256": "fa13bb0c85313bf4a86b24f7fdf23a558312939c07b53f888ce8fbab0188e9aa",
+      "photo_view_available": true,
+      "evidence": "docs/变更记录/B-20261202-04.md"
+    },
     "source_entry": "vico_web_b/README.md",
     "technical_doc": "docs/01-architecture/02-vico-web-b.md",
     "documentation_change": "docs/变更记录/B-20261202-02.md",

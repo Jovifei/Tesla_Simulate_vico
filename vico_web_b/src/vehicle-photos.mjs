@@ -110,7 +110,7 @@ export const VEHICLE_PHOTOS = Object.freeze({
     "changes": "Resized and converted to WebP. Photograph shows a 2020 Ram 2500 Cummins, an exterior reference for the generation introduced for 2019.",
     "width": 880,
     "height": 419,
-    "caption": "照片为 2020 同代外观"
+    "caption": "参考 2020 同代外观"
   },
   "rx7_fd": {
     "title": "1994 Mazda RX-7 R2 in Vintage Red, front left (Lime Rock).jpg",

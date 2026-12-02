@@ -21,9 +21,10 @@ for (const {key, electric} of EXPANSION) {
   }
 }
 if (Object.keys(VEHICLE_PHOTOS).sort().join() !== keys.join()) throw new Error('Expected one photo per vehicle');
-const photoPath = 'assets/vehicles';
-await fs.mkdir(path.join(destination, photoPath), {recursive:true});
-files.push(...keys.map(key => photoPath + '/' + key + '.webp'));
+for (const photoPath of ['assets/vehicles','assets/showroom']) {
+  await fs.mkdir(path.join(destination, photoPath), {recursive:true});
+  files.push(...keys.map(key => photoPath + '/' + key + '.webp'));
+}
 const manifest = {schema:'vico.web.b.build.v1', configSha256:sha(configBytes), files:{}};
 // Explicit allowlist: no old banks, recordings, rejected sources or diagnostic server.
 for (const name of files) {

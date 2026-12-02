@@ -127,8 +127,10 @@ main{max-width:1480px;width:100%;margin:0 auto;padding:0 28px}.garage{padding:30
 .vehicle-info .meta, .vehicle-photo-note { color:var(--muted); font-size:11px; line-height:1.5; }
 .vehicle-card:hover .vehicle-info::after { color:var(--accent); }
 .garage-footer { align-items:flex-start; }
+.garage-artwork { margin-bottom:12px; }
 .garage-footer .photo-credits { text-align:right; }
 .photo-credits summary { cursor:pointer; color:var(--muted); }
+.photo-credits p { margin:8px 0; text-align:left; }
 .photo-credits ul { margin:8px 0 0; padding-inline-start:20px; text-align:left; line-height:1.65; }
 .photo-credits a { text-underline-offset:2px; }
 @media(max-width:700px) {

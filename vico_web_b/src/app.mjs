@@ -111,6 +111,16 @@ function switchMode(next) {
   $('message').textContent = mode === 'motion' ? '请停车固定设备并校准。没有有效传感器时保持停声。' : '输入模式已切换，请主动开始；GPS需另行授权。';
   refreshStart(); instrument(null, true);
 }
+const garageArt = [];
+function showVehicleArt({img, fallback, photo, path}, view) {
+  const showroom = view === 'showroom';
+  img.width = showroom ? 900 : photo.width;
+  img.height = showroom ? 600 : photo.height;
+  img.hidden = false;
+  fallback.hidden = true;
+  img.src = './assets/' + (showroom ? 'showroom/' : 'vehicles/') + path;
+}
+
 for (const [index, car] of cars.entries()) {
   const photo = VEHICLE_PHOTOS[car.key];
   const card = document.createElement('button');
@@ -122,19 +132,22 @@ for (const [index, car] of cars.entries()) {
   frame.className = 'vehicle-photo';
   const img = document.createElement('img');
   img.alt = '';
-  img.width = photo.width;
-  img.height = photo.height;
   img.loading = index < 3 ? 'eager' : 'lazy';
   img.decoding = 'async';
   const fallback = document.createElement('span');
   fallback.className = 'photo-fallback';
-  fallback.textContent = '照片暂不可用';
-  fallback.hidden = true;
+  fallback.textContent = '图片暂不可用';
+  const artwork = {img, fallback, photo, path:car.key+'.webp'};
+  garageArt.push(artwork);
   img.addEventListener('error', () => {
+    if (img.getAttribute('src').startsWith('./assets/showroom/')) {
+      showVehicleArt(artwork,'photo');
+      return;
+    }
     img.hidden = true;
     fallback.hidden = false;
-  }, {once:true});
-  img.src = './assets/vehicles/' + car.key + '.webp';
+  });
+  showVehicleArt(artwork,'showroom');
   frame.append(img, fallback);
 
   const info = document.createElement('span');
@@ -169,6 +182,13 @@ for (const [index, car] of cars.entries()) {
   if (photo.depiction) credit.append('。' + photo.depiction);
   $('photo-credit-list').append(credit);
 }
+const artworkButtons = document.querySelectorAll('[data-artwork]');
+for (const button of artworkButtons) button.addEventListener('click', () => {
+  if (button.getAttribute('aria-pressed') === 'true') return;
+  for (const item of artworkButtons) item.setAttribute('aria-pressed', String(item === button));
+  for (const artwork of garageArt) showVehicleArt(artwork,button.dataset.artwork);
+});
+
 for (const value of ['motion','demo','manual','gps']) $('mode-' + value).addEventListener('click', () => switchMode(value));
 $('motion-start').addEventListener('click', () => {
   stop();
@@ -267,5 +287,5 @@ setInterval(() => {
 }, 20);
 $('vehicles').replaceChildren(...$('vehicles').querySelectorAll('.vehicle-card'));
 $('vehicle-count').textContent = String(cars.length).padStart(2, '0');
-$('build-id').textContent = 'B27 · 本机照片车库';
+$('build-id').textContent = 'B27 · 本机圆盘展台';
 route();
